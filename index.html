@@ -51,12 +51,10 @@ footer{background:#302a24;color:#e9dece;text-align:center;padding:35px 15px}foot
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
 /* Chat flotante Tiendaperfume: estilos aislados */
-#tp-chat-launcher{position:fixed;right:18px;bottom:18px;z-index:50;width:76px;height:100px;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 7px 10px #30201535);animation:tp-greet 2.8s ease-in-out infinite;touch-action:manipulation}
-#tp-chat-launcher svg{width:100%;height:100%;overflow:visible}
-#tp-chat-launcher .tp-wave{transform-box:fill-box;transform-origin:80% 25%;animation:tp-wave 1.25s ease-in-out infinite}
+#tp-chat-launcher{position:fixed;right:18px;bottom:18px;z-index:50;width:76px;height:100px;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 7px 10px #30201535);touch-action:manipulation}
+#tp-chat-launcher svg{width:100%;height:100%;overflow:visible;transform-origin:50% 92%;animation:tp-body-sway 4.2s ease-in-out infinite}
 #tp-chat-launcher .tp-chat-hint{position:absolute;right:65px;bottom:27px;white-space:nowrap;background:#fffaf2;color:#6e4d38;border:1px solid #d8cbbb;padding:7px 10px;border-radius:14px;font:10px Arial;box-shadow:0 4px 12px #30201518}
-@keyframes tp-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(24deg)}55%{transform:rotate(-12deg)}75%{transform:rotate(18deg)}}
-@keyframes tp-greet{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes tp-body-sway{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-1px) rotate(.45deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-1px) rotate(-.45deg)}}
 #tp-chat-panel{position:fixed;right:18px;bottom:126px;z-index:51;width:min(360px,calc(100vw - 28px));height:min(500px,calc(100dvh - 160px));background:#fffdf9;border:1px solid #d8cbbb;box-shadow:0 18px 55px #30201535;display:none;flex-direction:column;overflow:hidden;border-radius:15px;color:#29251f;font-family:Arial,sans-serif}
 #tp-chat-panel.tp-open{display:flex}
 .tp-chat-head{background:#302a24;color:#f8f0e5;padding:13px 14px;display:flex;align-items:center;gap:10px}
@@ -92,27 +90,19 @@ footer{background:#302a24;color:#e9dece;text-align:center;padding:35px 15px}foot
 <!-- Chatbot independiente: no modifica el catálogo ni el proceso de compra -->
 <button id="tp-chat-launcher" type="button" aria-label="Abrir asistente de Tiendaperfume" aria-expanded="false">
  <span class="tp-chat-hint" id="tp-chat-hint">¡Hola! ¿Te ayudo?</span>
- <svg viewBox="0 0 100 116" role="img" aria-label="Asesora ilustrada de Tiendaperfume">
+ <svg viewBox="0 0 100 116" role="img" aria-label="Asesora sonriente de Tiendaperfume">
   <ellipse cx="50" cy="109" rx="25" ry="4" fill="#6b493522"/>
-  <!-- cabello largo detrás de la figura -->
   <path d="M28 39 Q22 8 50 7 Q79 8 72 43 L70 72 Q67 82 61 82 L60 54 L38 54 L37 82 Q27 78 26 64Z" fill="#493329"/>
-  <!-- cuello y cuerpo -->
   <path d="M43 57 L42 68 Q50 75 58 68 L57 57Z" fill="#e9b99a"/>
   <path d="M34 70 Q40 65 44 65 L56 65 Q63 67 67 73 L74 105 Q50 112 26 105Z" fill="#8a6248"/>
   <path d="M44 68 Q50 75 56 68 L60 105 L40 105Z" fill="#f2e5d5"/>
-  <!-- brazos unidos a ambos hombros -->
   <path d="M36 72 Q29 73 27 81 L20 98 Q18 103 22 105 Q26 107 29 101 L39 84Z" fill="#e9b99a" stroke="#d99f82" stroke-width=".7"/>
-  <path d="M64 72 Q72 73 74 80 L78 91" fill="none" stroke="#e9b99a" stroke-width="8" stroke-linecap="round"/>
-  <g class="tp-wave">
-   <path d="M78 91 Q82 83 83 72" fill="none" stroke="#e9b99a" stroke-width="8" stroke-linecap="round"/>
-   <path d="M80 68 Q77 61 79 57 M84 68 Q87 61 87 57 M77 70 Q70 66 69 62" fill="none" stroke="#e9b99a" stroke-width="3.5" stroke-linecap="round"/>
-  </g>
-  <!-- rostro -->
+  <path d="M64 72 Q71 73 73 81 L80 98 Q82 103 78 105 Q74 107 71 101 L61 84Z" fill="#e9b99a" stroke="#d99f82" stroke-width=".7"/>
   <ellipse cx="50" cy="37" rx="18" ry="22" fill="#e9b99a"/>
   <path d="M31 38 Q27 11 50 11 Q72 11 69 37 Q62 29 57 23 Q49 34 32 34Z" fill="#493329"/>
   <path d="M32 36 Q27 52 35 62 L39 53 L37 37 M68 35 Q73 51 65 62 L61 53 L63 37" fill="#493329"/>
   <path d="M42 39h1 M56 39h1" stroke="#493329" stroke-width="2.8" stroke-linecap="round"/>
-  <path d="M45 49 Q50 53 55 49" stroke="#a65f55" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M43 48 Q50 56 57 48" stroke="#a65f55" stroke-width="2.2" fill="none" stroke-linecap="round"/>
   <path d="M41 60 Q50 65 59 60" stroke="#e9b99a" stroke-width="3" fill="none"/>
   <path d="M45 78 L50 83 L55 78" fill="none" stroke="#f5e7d6" stroke-width="2"/>
  </svg>
