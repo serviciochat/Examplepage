@@ -49,6 +49,31 @@ footer{background:#302a24;color:#e9dece;text-align:center;padding:35px 15px}foot
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#302a24;color:#fff;padding:12px 18px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){header{height:70px;padding:0 5%}.header-note,nav{display:none}.hero{grid-template-columns:1fr;padding:50px 7% 25px}.hero-art{height:300px}.hero-bottle{transform:scale(.82) rotate(-7deg)}.checkout-area{grid-template-columns:1fr}.shop-floor{padding:50px 5%}.product{width:160px;flex-basis:160px}.product-photo{height:160px}.modal{grid-template-columns:1fr;max-height:90vh;overflow:auto}.modal img{height:220px;min-height:220px}.modal-copy{padding:24px}.modal h3{font-size:28px}.basket-row{grid-template-columns:42px 1fr auto auto}.basket-row img{width:42px;height:48px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Chat flotante Tiendaperfume: estilos aislados */
+#tp-chat-launcher{position:fixed;right:18px;bottom:18px;z-index:50;width:76px;height:100px;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 7px 10px #30201535);animation:tp-greet 2.8s ease-in-out infinite;touch-action:manipulation}
+#tp-chat-launcher svg{width:100%;height:100%;overflow:visible}
+#tp-chat-launcher .tp-wave{transform-box:fill-box;transform-origin:80% 25%;animation:tp-wave 1.25s ease-in-out infinite}
+#tp-chat-launcher .tp-chat-hint{position:absolute;right:65px;bottom:27px;white-space:nowrap;background:#fffaf2;color:#6e4d38;border:1px solid #d8cbbb;padding:7px 10px;border-radius:14px;font:10px Arial;box-shadow:0 4px 12px #30201518}
+@keyframes tp-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(24deg)}55%{transform:rotate(-12deg)}75%{transform:rotate(18deg)}}
+@keyframes tp-greet{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#tp-chat-panel{position:fixed;right:18px;bottom:126px;z-index:51;width:min(360px,calc(100vw - 28px));height:min(500px,calc(100dvh - 160px));background:#fffdf9;border:1px solid #d8cbbb;box-shadow:0 18px 55px #30201535;display:none;flex-direction:column;overflow:hidden;border-radius:15px;color:#29251f;font-family:Arial,sans-serif}
+#tp-chat-panel.tp-open{display:flex}
+.tp-chat-head{background:#302a24;color:#f8f0e5;padding:13px 14px;display:flex;align-items:center;gap:10px}
+.tp-chat-head strong{display:block;font:normal 16px Georgia,serif}.tp-chat-head small{display:block;color:#d4c6b4;font-size:10px;margin-top:3px}
+.tp-chat-head button{margin-left:auto;border:0;background:transparent;color:#fff;font-size:23px;padding:0 4px}
+.tp-chat-face{width:38px;height:38px;border-radius:50%;background:#e9dfd1;display:grid;place-items:center;overflow:hidden;flex:none}
+.tp-chat-messages{padding:13px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;flex:1;background:#f8f4ed}
+.tp-chat-bubble{max-width:88%;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.tp-chat-bubble.bot{align-self:flex-start;background:#fffdf9;border:1px solid #e4d8c8;border-bottom-left-radius:3px}
+.tp-chat-bubble.user{align-self:flex-end;background:#8a6248;color:#fffaf3;border-bottom-right-radius:3px}
+.tp-chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:9px 11px;background:#f8f4ed;border-top:1px solid #e5d9c9}
+.tp-chat-quick button{border:1px solid #cdbba5;background:#fffdf9;color:#73513a;border-radius:14px;padding:6px 9px;font-size:10px}
+.tp-chat-form{display:flex;gap:7px;padding:10px;border-top:1px solid #e5d9c9;background:#fffdf9}
+.tp-chat-form input{min-width:0;flex:1;border:1px solid #d8cbbb;border-radius:18px;padding:10px 12px;font-size:12px;background:#fff}
+.tp-chat-form button{border:0;border-radius:18px;background:#8a6248;color:white;padding:0 14px;font-size:11px}
+@media(max-width:480px){#tp-chat-launcher{right:10px;bottom:10px;width:68px;height:91px}#tp-chat-panel{right:10px;bottom:105px;width:calc(100vw - 20px);height:min(480px,calc(100dvh - 125px))}}
+@media(prefers-reduced-motion:reduce){#tp-chat-launcher,#tp-chat-launcher .tp-wave{animation:none!important}}
 </style>
 </head>
 <body>
@@ -62,7 +87,33 @@ footer{background:#302a24;color:#e9dece;text-align:center;padding:35px 15px}foot
 </main>
 <footer><div class="brand">Tiendaperfume</div><p>Una boutique de fragancias, detalles y momentos.</p><small>© 2026 TIENDAPERFUME · THE SCENT BOUTIQUE</small></footer>
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalName"><div class="modal"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><img id="modalImage" alt=""><div class="modal-copy"><div class="kicker" id="modalType"></div><h3 id="modalName"></h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice"></div><button class="btn" id="modalAdd">Añadir a la canasta</button></div></div></div>
+
 <div class="toast" id="toast" role="status"></div>
+<!-- Chatbot independiente: no modifica el catálogo ni el proceso de compra -->
+<button id="tp-chat-launcher" type="button" aria-label="Abrir asistente de Tiendaperfume" aria-expanded="false">
+ <span class="tp-chat-hint" id="tp-chat-hint">¡Hola! ¿Te ayudo?</span>
+ <svg viewBox="0 0 90 112" role="img" aria-label="Asistente ilustrada de Tiendaperfume">
+  <ellipse cx="46" cy="105" rx="25" ry="5" fill="#6b493522"/>
+  <path d="M24 102 Q24 70 34 63 L57 63 Q69 72 70 102Z" fill="#8a6248"/>
+  <path d="M34 65 L29 101 M57 65 L63 101" stroke="#f0d8c1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 60 L35 72 Q45 80 57 70 L55 59Z" fill="#e9b99a"/>
+  <path d="M26 36 Q22 8 47 7 Q72 8 67 42 L63 59 Q58 72 44 69 Q28 66 26 48Z" fill="#493329"/>
+  <ellipse cx="46" cy="39" rx="18" ry="23" fill="#e9b99a"/>
+  <path d="M28 37 Q27 12 47 12 Q65 12 65 32 Q57 25 50 22 Q43 34 29 34Z" fill="#493329"/>
+  <path d="M29 38 Q20 52 31 65 L36 56 L34 39 M63 35 Q72 52 60 66 L56 56 L58 37" fill="#493329"/>
+  <path d="M39 41h1 M52 41h1" stroke="#493329" stroke-width="3" stroke-linecap="round"/>
+  <path d="M42 51 Q47 55 52 51" stroke="#a65f55" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M31 76 Q18 75 14 59" stroke="#e9b99a" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <g class="tp-wave"><path d="M60 76 Q72 66 74 48" stroke="#e9b99a" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="75" cy="43" r="5" fill="#e9b99a"/><path d="M72 37l-2-7 M77 36l2-7" stroke="#e9b99a" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="M39 75 Q46 82 54 75" stroke="#f6e9d9" stroke-width="2" fill="none"/>
+ </svg>
+</button>
+<section id="tp-chat-panel" aria-label="Chat de Tiendaperfume" aria-hidden="true">
+ <div class="tp-chat-head"><div class="tp-chat-face"> <span aria-hidden="true">✿</span> </div><div><strong id="tp-chat-title">Asesora Tiendaperfume</strong><small id="tp-chat-subtitle">En línea · ¿En qué puedo ayudarte?</small></div><button id="tp-chat-close" type="button" aria-label="Cerrar chat">×</button></div>
+ <div class="tp-chat-messages" id="tp-chat-messages" aria-live="polite"></div>
+ <div class="tp-chat-quick" id="tp-chat-quick"></div>
+ <form class="tp-chat-form" id="tp-chat-form"><input id="tp-chat-input" autocomplete="off" aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta…"><button id="tp-chat-send" type="submit">Enviar</button></form>
+</section>
 <script>
 const products=[
 {id:1,name:"Ámbar Dorado",type:"Eau de parfum · 100 ml",price:68,desc:"Una composición cálida de ámbar, vainilla y maderas suaves. Envolvente, elegante y perfecta para dejar una impresión inolvidable.",img:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"},
@@ -117,5 +168,24 @@ const map=en?{
 Object.entries(map).forEach(([sel,value])=>{const el=document.querySelector(sel);if(el)el.innerHTML=value});
 document.getElementById("modalAdd").textContent=en?"Add to basket":"Añadir a la canasta";
 renderBelt();renderCart();updateBeltControls()});
+
+/* Chatbot local bilingüe: respuestas informativas sin servicios externos */
+(()=>{
+ const launcher=document.getElementById("tp-chat-launcher"),panel=document.getElementById("tp-chat-panel"),messages=document.getElementById("tp-chat-messages"),quick=document.getElementById("tp-chat-quick"),input=document.getElementById("tp-chat-input");
+ let greeted=false;
+ const copy={
+  es:{hint:"¡Hola! ¿Te ayudo?",title:"Asesora Tiendaperfume",subtitle:"En línea · ¿En qué puedo ayudarte?",placeholder:"Escribe tu pregunta…",send:"Enviar",welcome:"¡Hola! 🌸 Soy tu asesora de Tiendaperfume. Puedo ayudarte a elegir una fragancia y resolver dudas sobre pagos o entregas.",quick:["Recomiéndame un perfume","Métodos de pago","Envíos y delivery"],perfume:"¡Claro! 🌸 Para recomendarte mejor, dime si buscas una fragancia para mujer, hombre o unisex, y si prefieres aromas frescos, dulces, florales, amaderados o intensos. También puedes contarme para qué ocasión la necesitas.",payment:"Actualmente el checkout de esta página es una demostración y todavía no procesa pagos reales. Los métodos de pago disponibles deben confirmarse directamente con la tienda antes de hacer un pedido. No introduzcas datos de tarjeta en esta página.",delivery:"¡Con gusto! La página todavía no publica zonas, tarifas ni plazos de entrega confirmados. Consulta con la tienda tu dirección, el coste y el tiempo estimado antes de confirmar el pedido.",products:"En la colección encontrarás perfumes, body mist, crema corporal, loción y jabones. Puedo ayudarte a elegir según el aroma que te guste o la ocasión.",greeting:"¡Hola! 😊 ¿Qué te gustaría saber sobre nuestros perfumes, pagos o entregas?",fallback:"Puedo orientarte sobre perfumes y productos, métodos de pago y delivery. Cuéntame qué necesitas y te ayudo."},
+  en:{hint:"Hi! Need a hand?",title:"Tiendaperfume Advisor",subtitle:"Online · How can I help?",placeholder:"Type your question…",send:"Send",welcome:"Hello! 🌸 I'm your Tiendaperfume advisor. I can help you choose a fragrance and answer questions about payments or delivery.",quick:["Recommend a perfume","Payment methods","Shipping & delivery"],perfume:"Of course! 🌸 To make a good recommendation, tell me whether you're shopping for women, men or a unisex fragrance, and whether you prefer fresh, sweet, floral, woody or intense scents. You can also tell me the occasion.",payment:"The checkout on this page is currently a demo and does not process real payments. Available payment methods must be confirmed directly with the store before placing an order. Please do not enter card details on this page.",delivery:"Happy to help! The page does not yet publish confirmed delivery areas, fees or timeframes. Please check your address, delivery cost and estimated arrival time directly with the store before placing an order.",products:"The collection includes perfumes, body mist, body cream, body lotion and soaps. I can help you choose based on your preferred scent or occasion.",greeting:"Hello! 😊 What would you like to know about our perfumes, payments or delivery?",fallback:"I can help with perfumes and products, payment methods, and delivery. Tell me what you need and I'll do my best to help."}
+ };
+ const current=()=>copy[document.documentElement.lang==="en"?"en":"es"];
+ function addMessage(value,who){const el=document.createElement("div");el.className="tp-chat-bubble "+who;el.textContent=value;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+ function classify(q){q=q.toLocaleLowerCase();if(/pay|payment|card|cash|visa|master|pago|pagos|tarjeta|efectivo|cobro/.test(q))return "payment";if(/deliver|delivery|shipping|ship|order|env[ií]o|entrega|domicilio|pedido|zona|coste|costo/.test(q))return "delivery";if(/perfume|fragrance|scent|aroma|recommend|recomienda|recomend|olor|fragancia|floral|dulce|fresh|fresco|madera/.test(q))return "perfume";if(/soap|jab[oó]n|cream|crema|lotion|loc[ií]on|product|producto/.test(q))return "products";if(/hola|hello|hi|buenas|hey/.test(q))return "greeting";return "fallback"}
+ function open(){panel.classList.add("tp-open");panel.setAttribute("aria-hidden","false");launcher.setAttribute("aria-expanded","true");if(!greeted){addMessage(current().welcome,"bot");greeted=true}input.focus()}
+ function close(){panel.classList.remove("tp-open");panel.setAttribute("aria-hidden","true");launcher.setAttribute("aria-expanded","false")}
+ function refreshLanguage(){const c=current();document.getElementById("tp-chat-hint").textContent=c.hint;document.getElementById("tp-chat-title").textContent=c.title;document.getElementById("tp-chat-subtitle").textContent=c.subtitle;input.placeholder=c.placeholder;input.setAttribute("aria-label",c.placeholder);document.getElementById("tp-chat-send").textContent=c.send;quick.innerHTML="";c.quick.forEach((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{addMessage(label,"user");addMessage(c[["perfume","payment","delivery"][i]],"bot")});quick.appendChild(b)});if(messages.children.length===0)addMessage(c.welcome,"bot")}
+ launcher.addEventListener("click",()=>panel.classList.contains("tp-open")?close():open());document.getElementById("tp-chat-close").addEventListener("click",close);
+ document.getElementById("tp-chat-form").addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;addMessage(q,"user");addMessage(current()[classify(q)],"bot");input.value=""});
+ const observer=new MutationObserver(refreshLanguage);observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});refreshLanguage();
+})(); 
 </script>
 </body></html>
