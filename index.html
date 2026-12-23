@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eee5d8">
-<title>tiendaperfume — Perfumería de autor</title>
+<title>Tiendaperfume — Perfumería de autor</title>
 <style>
 :root{--ink:#29251f;--muted:#81776b;--cream:#f5f0e8;--sand:#e9dfd1;--wood:#8a6248;--gold:#b58b52;--line:#d8cbbb;--white:#fffdf9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .topline{background:#302a24;color:#e9ddcb;text-align:center;padding:9px 12px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase}
-header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f8f4ed;position:relative;z-index:3}
-.brand{font:italic 30px Georgia,serif;letter-spacing:-1.5px}.brand span{font-style:normal;color:var(--wood)}.brand small{display:block;font:8px Arial;letter-spacing:3px;text-align:center;margin-top:3px;color:var(--muted)}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f8f4ed;position:relative;z-index:3}.header-tools{display:flex;align-items:center;gap:14px}.language-switch{border:1px solid var(--wood);background:transparent;color:var(--wood);padding:8px 12px;font-size:10px;font-weight:bold;letter-spacing:1px}
+.brand{font:italic 30px Georgia,serif;letter-spacing:-1.5px;color:var(--wood);text-decoration:none}.brand span{font-style:inherit;color:inherit}.brand small{display:block;font:8px Arial;letter-spacing:3px;text-align:center;margin-top:3px;color:var(--muted)}
 nav{display:flex;gap:28px}nav a{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--ink)}
 .header-note{font-size:10px;color:var(--muted);letter-spacing:1px}
 .hero{padding:70px 8% 62px;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;background:radial-gradient(ellipse at 75% 45%,#e1d2bd 0,transparent 45%),var(--cream);overflow:hidden}
@@ -53,14 +53,14 @@ footer{background:#302a24;color:#e9dece;text-align:center;padding:35px 15px}foot
 </head>
 <body>
 <div class="topline">Una fragancia puede contar tu historia · Envío y elegancia en cada detalle</div>
-<header><a class="brand" href="#">tienda<span>perfume</span><small>THE SCENT BOUTIQUE</small></a><nav><a href="#coleccion">Colección</a><a href="#experiencia">Experiencia</a><a href="#canasta">Tu canasta</a></nav><div class="header-note">FRAGANCIAS · RITUALES · RECUERDOS</div></header>
+<header><a class="brand" href="#">Tiendaperfume<small>THE SCENT BOUTIQUE</small></a><nav><a href="#coleccion">Colección</a><a href="#experiencia">Experiencia</a><a href="#canasta">Tu canasta</a></nav><div class="header-tools"><div class="header-note">FRAGANCIAS · RITUALES · RECUERDOS</div><button class="language-switch" id="languageSwitch" type="button">EN</button></div></header>
 <main>
 <section class="hero"><div><div class="kicker">El arte de dejar huella</div><h1>Tu esencia.<br><em>Tu firma.</em></h1><p>Descubre fragancias que hablan antes que las palabras. Una selección de perfumes, cuidado personal y pequeños rituales para convertir lo cotidiano en algo inolvidable.</p><div class="hero-actions"><a class="btn" href="#coleccion">Explorar aromas</a><a class="btn ghost" href="#canasta">Ver mi canasta</a></div></div><div class="hero-art" aria-label="Botella de perfume ilustrativa"><div class="hero-halo"></div><div class="hero-bottle"></div><div class="hero-seal">Aroma<br>con<br>carácter</div></div></section>
 <section class="intro" id="coleccion"><div class="kicker">Una selección para sentir</div><h2>El mostrador de los sentidos</h2><p>Desliza, descubre y elige tu próximo favorito.</p></section>
 <section class="belt-section" id="experiencia"><div class="belt-controls"><button class="control" id="back" aria-label="Retroceder productos">← Retroceder</button><button class="control primary" id="toggle">Ⅱ Pausar</button><button class="control" id="forward" aria-label="Avanzar productos">Avanzar →</button><span class="belt-status" id="beltStatus">EN MOVIMIENTO</span></div><div class="belt-window" id="beltWindow"><div class="belt-track" id="beltTrack" aria-label="Cinta de productos"></div></div><p class="belt-help">Toca un producto para conocerlo · O arrástralo directamente a tu canasta</p></section>
 <section class="shop-floor" id="canasta"><div class="floor-title"><div class="kicker">Tu selección personal</div><h2>La canasta de tus aromas</h2><p>Arrastra aquí tus favoritos o añádelos desde su ficha.</p></div><div class="checkout-area"><div class="basket" id="basket" aria-label="Canasta de compras"><div class="basket-head"><h3>Tu canasta</h3><span id="basketCount">0 ARTÍCULOS</span></div><div id="basketContents"><div class="basket-empty"><strong>♧</strong>Tu próxima fragancia te espera aquí.</div></div></div><aside class="register"><div><div class="register-top">TIENDAPERFUME · CAJA 01</div><div class="register-screen"><small>TOTAL DE TU SELECCIÓN</small><div class="total" id="total">$0.00</div><small id="registerItems">0 ARTÍCULOS · LISTO PARA DESCUBRIR</small></div><div class="register-bottom"><span>Gracias por elegir con los sentidos.</span><span>✳</span></div></div><button class="checkout" id="checkout" disabled>Pagar / Checkout ↗</button></aside></div><p class="note">Cada aroma guarda un recuerdo. Elige el tuyo.</p></section>
 </main>
-<footer><div class="brand">tienda<span>perfume</span></div><p>Una boutique de fragancias, detalles y momentos.</p><small>© 2026 TIENDAPERFUME · THE SCENT BOUTIQUE</small></footer>
+<footer><div class="brand">Tiendaperfume</div><p>Una boutique de fragancias, detalles y momentos.</p><small>© 2026 TIENDAPERFUME · THE SCENT BOUTIQUE</small></footer>
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalName"><div class="modal"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><img id="modalImage" alt=""><div class="modal-copy"><div class="kicker" id="modalType"></div><h3 id="modalName"></h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice"></div><button class="btn" id="modalAdd">Añadir a la canasta</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
