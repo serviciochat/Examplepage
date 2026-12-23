@@ -92,20 +92,29 @@ footer{background:#302a24;color:#e9dece;text-align:center;padding:35px 15px}foot
 <!-- Chatbot independiente: no modifica el catálogo ni el proceso de compra -->
 <button id="tp-chat-launcher" type="button" aria-label="Abrir asistente de Tiendaperfume" aria-expanded="false">
  <span class="tp-chat-hint" id="tp-chat-hint">¡Hola! ¿Te ayudo?</span>
- <svg viewBox="0 0 90 112" role="img" aria-label="Asistente ilustrada de Tiendaperfume">
-  <ellipse cx="46" cy="105" rx="25" ry="5" fill="#6b493522"/>
-  <path d="M24 102 Q24 70 34 63 L57 63 Q69 72 70 102Z" fill="#8a6248"/>
-  <path d="M34 65 L29 101 M57 65 L63 101" stroke="#f0d8c1" stroke-width="3" stroke-linecap="round"/>
-  <path d="M36 60 L35 72 Q45 80 57 70 L55 59Z" fill="#e9b99a"/>
-  <path d="M26 36 Q22 8 47 7 Q72 8 67 42 L63 59 Q58 72 44 69 Q28 66 26 48Z" fill="#493329"/>
-  <ellipse cx="46" cy="39" rx="18" ry="23" fill="#e9b99a"/>
-  <path d="M28 37 Q27 12 47 12 Q65 12 65 32 Q57 25 50 22 Q43 34 29 34Z" fill="#493329"/>
-  <path d="M29 38 Q20 52 31 65 L36 56 L34 39 M63 35 Q72 52 60 66 L56 56 L58 37" fill="#493329"/>
-  <path d="M39 41h1 M52 41h1" stroke="#493329" stroke-width="3" stroke-linecap="round"/>
-  <path d="M42 51 Q47 55 52 51" stroke="#a65f55" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <path d="M31 76 Q18 75 14 59" stroke="#e9b99a" stroke-width="7" stroke-linecap="round" fill="none"/>
-  <g class="tp-wave"><path d="M60 76 Q72 66 74 48" stroke="#e9b99a" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="75" cy="43" r="5" fill="#e9b99a"/><path d="M72 37l-2-7 M77 36l2-7" stroke="#e9b99a" stroke-width="3" stroke-linecap="round"/></g>
-  <path d="M39 75 Q46 82 54 75" stroke="#f6e9d9" stroke-width="2" fill="none"/>
+ <svg viewBox="0 0 100 116" role="img" aria-label="Asesora ilustrada de Tiendaperfume">
+  <ellipse cx="50" cy="109" rx="25" ry="4" fill="#6b493522"/>
+  <!-- cabello largo detrás de la figura -->
+  <path d="M28 39 Q22 8 50 7 Q79 8 72 43 L70 72 Q67 82 61 82 L60 54 L38 54 L37 82 Q27 78 26 64Z" fill="#493329"/>
+  <!-- cuello y cuerpo -->
+  <path d="M43 57 L42 68 Q50 75 58 68 L57 57Z" fill="#e9b99a"/>
+  <path d="M34 70 Q40 65 44 65 L56 65 Q63 67 67 73 L74 105 Q50 112 26 105Z" fill="#8a6248"/>
+  <path d="M44 68 Q50 75 56 68 L60 105 L40 105Z" fill="#f2e5d5"/>
+  <!-- brazos unidos a ambos hombros -->
+  <path d="M36 72 Q29 73 27 81 L20 98 Q18 103 22 105 Q26 107 29 101 L39 84Z" fill="#e9b99a" stroke="#d99f82" stroke-width=".7"/>
+  <path d="M64 72 Q72 73 74 80 L78 91" fill="none" stroke="#e9b99a" stroke-width="8" stroke-linecap="round"/>
+  <g class="tp-wave">
+   <path d="M78 91 Q82 83 83 72" fill="none" stroke="#e9b99a" stroke-width="8" stroke-linecap="round"/>
+   <path d="M80 68 Q77 61 79 57 M84 68 Q87 61 87 57 M77 70 Q70 66 69 62" fill="none" stroke="#e9b99a" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- rostro -->
+  <ellipse cx="50" cy="37" rx="18" ry="22" fill="#e9b99a"/>
+  <path d="M31 38 Q27 11 50 11 Q72 11 69 37 Q62 29 57 23 Q49 34 32 34Z" fill="#493329"/>
+  <path d="M32 36 Q27 52 35 62 L39 53 L37 37 M68 35 Q73 51 65 62 L61 53 L63 37" fill="#493329"/>
+  <path d="M42 39h1 M56 39h1" stroke="#493329" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M45 49 Q50 53 55 49" stroke="#a65f55" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M41 60 Q50 65 59 60" stroke="#e9b99a" stroke-width="3" fill="none"/>
+  <path d="M45 78 L50 83 L55 78" fill="none" stroke="#f5e7d6" stroke-width="2"/>
  </svg>
 </button>
 <section id="tp-chat-panel" aria-label="Chat de Tiendaperfume" aria-hidden="true">
@@ -182,7 +191,7 @@ renderBelt();renderCart();updateBeltControls()});
  function classify(q){q=q.toLocaleLowerCase();if(/pay|payment|card|cash|visa|master|pago|pagos|tarjeta|efectivo|cobro/.test(q))return "payment";if(/deliver|delivery|shipping|ship|order|env[ií]o|entrega|domicilio|pedido|zona|coste|costo/.test(q))return "delivery";if(/perfume|fragrance|scent|aroma|recommend|recomienda|recomend|olor|fragancia|floral|dulce|fresh|fresco|madera/.test(q))return "perfume";if(/soap|jab[oó]n|cream|crema|lotion|loc[ií]on|product|producto/.test(q))return "products";if(/hola|hello|hi|buenas|hey/.test(q))return "greeting";return "fallback"}
  function open(){panel.classList.add("tp-open");panel.setAttribute("aria-hidden","false");launcher.setAttribute("aria-expanded","true");if(!greeted){addMessage(current().welcome,"bot");greeted=true}input.focus()}
  function close(){panel.classList.remove("tp-open");panel.setAttribute("aria-hidden","true");launcher.setAttribute("aria-expanded","false")}
- function refreshLanguage(){const c=current();document.getElementById("tp-chat-hint").textContent=c.hint;document.getElementById("tp-chat-title").textContent=c.title;document.getElementById("tp-chat-subtitle").textContent=c.subtitle;input.placeholder=c.placeholder;input.setAttribute("aria-label",c.placeholder);document.getElementById("tp-chat-send").textContent=c.send;quick.innerHTML="";c.quick.forEach((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{addMessage(label,"user");addMessage(c[["perfume","payment","delivery"][i]],"bot")});quick.appendChild(b)});if(messages.children.length===0)addMessage(c.welcome,"bot")}
+ function refreshLanguage(){const c=current();document.getElementById("tp-chat-hint").textContent=c.hint;document.getElementById("tp-chat-title").textContent=c.title;document.getElementById("tp-chat-subtitle").textContent=c.subtitle;input.placeholder=c.placeholder;input.setAttribute("aria-label",c.placeholder);document.getElementById("tp-chat-send").textContent=c.send;quick.innerHTML="";c.quick.forEach((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{addMessage(label,"user");addMessage(c[["perfume","payment","delivery"][i]],"bot")});quick.appendChild(b)})}
  launcher.addEventListener("click",()=>panel.classList.contains("tp-open")?close():open());document.getElementById("tp-chat-close").addEventListener("click",close);
  document.getElementById("tp-chat-form").addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;addMessage(q,"user");addMessage(current()[classify(q)],"bot");input.value=""});
  const observer=new MutationObserver(refreshLanguage);observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});refreshLanguage();
